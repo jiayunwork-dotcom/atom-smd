@@ -24,6 +24,8 @@ func BuildEnvelope(in Input) (Envelope, error) {
 		return Envelope{}, err
 	}
 	b := atom.Bounds(in.Diameter, r.Ohnesorge)
+	atom.ParkEnvLive(b)
+	b = atom.LiveEnvBounds()
 	e := Envelope{
 		LowUM:  b.Low * 1e6,
 		HighUM: b.High * 1e6,
