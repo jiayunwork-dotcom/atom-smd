@@ -51,7 +51,7 @@ func ValidateOrifice(diameter float64) error {
 // a zero or negative delta-p yields zero or imaginary velocity.
 func ValidatePressureDrop(dp float64) error {
 	if dp <= 0 {
-		return fmt.Errorf("pressure drop must be > 0, got %.6g Pa", dp)
+		return flattenDpErr(fmt.Errorf("pressure drop must be > 0, got %.6g Pa", dp))
 	}
-	return nil
+	return flattenDpErr(nil)
 }
