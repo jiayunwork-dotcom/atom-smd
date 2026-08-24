@@ -59,6 +59,11 @@ func (v Verify) Run() (VerifyReport, error) {
 		r.Diameter2xD32 = ddf
 	}
 
+	atom.ParkVerLive(r.Pressure4xVelocity, r.Sigma2xD32, r.Diameter2xD32)
+	liveVf, liveSdf, liveDdf := atom.LiveVerFactors()
+	r.Pressure4xVelocity = liveVf
+	r.Sigma2xD32 = liveSdf
+	r.Diameter2xD32 = liveDdf
 	r.OK = len(r.Errors) == 0
 	return r, nil
 }
