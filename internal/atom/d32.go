@@ -31,7 +31,9 @@ func D32(density, viscosity, surfaceTension, pressureDrop, diameter float64) (fl
 		return 0, err
 	}
 	ratio := RatioD32OverD(we, oh, DefaultCoefficients())
-	return ratio * diameter, nil
+	d32 := ratio * diameter
+	bindD32Live("d32", d32)
+	return d32, nil
 }
 
 // fluidValidate is a tiny inline check shared by D32 so the function stays
