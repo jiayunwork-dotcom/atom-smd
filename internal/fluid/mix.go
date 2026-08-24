@@ -34,12 +34,12 @@ func (m Mixture) Blend() (Liquid, error) {
 	f := m.Fraction
 	g := 1 - f
 	name := fmt.Sprintf("mix(%.0f%%%s)", f*100, m.B.Name)
-	return Liquid{
+	return takeMixLive(Liquid{
 		Name:           name,
 		Density:        g*m.A.Density + f*m.B.Density,
 		Viscosity:      g*m.A.Viscosity + f*m.B.Viscosity,
 		SurfaceTension: g*m.A.SurfaceTension + f*m.B.SurfaceTension,
-	}, nil
+	}), nil
 }
 
 // Inverse computes the fraction of B needed so that the blended density equals
