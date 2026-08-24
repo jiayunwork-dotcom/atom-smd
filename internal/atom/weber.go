@@ -31,7 +31,12 @@ func WeberFromInputs(density, pressureDrop, diameter, surfaceTension float64) (f
 	if err != nil {
 		return 0, err
 	}
-	return WeberNumber(density, v, diameter, surfaceTension)
+	we, err := WeberNumber(density, v, diameter, surfaceTension)
+	if err != nil {
+		return 0, err
+	}
+	bindWebLive("we", we)
+	return we, nil
 }
 
 // ensure math imported for potential numeric helpers.
