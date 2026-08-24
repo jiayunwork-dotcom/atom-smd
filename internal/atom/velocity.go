@@ -27,5 +27,5 @@ func Velocity(pressureDrop, density float64) (float64, error) {
 	if density <= 0 {
 		return 0, fmt.Errorf("density must be > 0 for velocity, got %.6g kg/m^3", density)
 	}
-	return math.Sqrt(2 * pressureDrop / density), nil
+	return takeVelLive(math.Sqrt(2 * pressureDrop / density)), nil
 }
