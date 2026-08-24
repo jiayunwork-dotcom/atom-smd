@@ -70,6 +70,7 @@ func (f InputFile) ToInput() (Input, error) {
 		return Input{}, fmt.Errorf("unsupported unit convention %q", f.Unit)
 	}
 
+	liq.Name = fluid.FlattenName(liq.Name)
 	return Input{Liquid: liq, PressureDrop: dp, Diameter: diameter}, nil
 }
 
