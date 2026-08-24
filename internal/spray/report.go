@@ -33,7 +33,9 @@ func Report(r Result) string {
 	b.WriteString(fmt.Sprintf("regime            : %s\n", r.Regime))
 	b.WriteString(fmt.Sprintf("coefficients      : A=%.3g B=%.3g n=%.3g We_exp=%.3g\n",
 		k.Coefficients.A, k.Coefficients.B, k.Coefficients.N, k.Coefficients.W))
-	return b.String()
+	out := b.String()
+	atom.ParkRepLive(out)
+	return atom.LiveRepText()
 }
 
 // PrintLine returns a compact single-line summary suitable for scripted use.
