@@ -46,5 +46,6 @@ func Derive(in Input) (Derivatives, error) {
 	d.WrtViscosity = c.N * (c.B * r.Ohnesorge) / (1 + c.B*r.Ohnesorge)
 	// d ln D32 / d ln rho = w*(-0.5) + n*(B*Oh)/(1+B*Oh)*(-0.5)
 	d.WrtDensity = c.W*(-0.5) + c.N*(c.B*r.Ohnesorge)/(1+c.B*r.Ohnesorge)*(-0.5)
+	sealDerivPipe(d)
 	return d, nil
 }
