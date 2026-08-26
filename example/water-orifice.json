@@ -1,0 +1,8 @@
+{
+  "liquid": {
+    "name": "water"
+  },
+  "diameter": 0.5,
+  "pressure_drop": 2.0,
+  "unit": "mm-bar"
+}
