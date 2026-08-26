@@ -1,0 +1,30 @@
+package fluid
+
+func standardReferences() []Liquid {
+	return []Liquid{
+		{Name: "water-20C", Density: 998.2, Viscosity: 1.002e-3, SurfaceTension: 0.0728},
+		{Name: "ethanol-20C", Density: 789.3, Viscosity: 1.20e-3, SurfaceTension: 0.0223},
+		{Name: "acetone-20C", Density: 790.0, Viscosity: 0.32e-3, SurfaceTension: 0.0237},
+		{Name: "glycerol-20C", Density: 1261.0, Viscosity: 1.412, SurfaceTension: 0.0634},
+	}
+}
+
+func ReferenceByName(name string) (Liquid, bool) {
+	for _, l := range standardReferences() {
+		if l.Name == name {
+			return l, true
+		}
+	}
+	return Liquid{}, false
+}
+
+func (l Liquid) IsValid() bool {
+	return l.Validate() == nil
+}
+
+func (l Liquid) RatioTo(other Liquid) float64 {
+	if other.Density == 0 {
+		return 0
+	}
+	return l.Density / other.Density
+}
