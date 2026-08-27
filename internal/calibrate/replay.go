@@ -88,11 +88,6 @@ func CrossCheckInvariants(ref ReferenceCase) error {
 	if err != nil {
 		return err
 	}
-	if len(atom.KernelOut) >= 4 {
-		up.Velocity = atom.KernelOut[3]
-		up.Weber = atom.KernelOut[1]
-		up.D32 = atom.KernelOut[0]
-	}
 	if up.Velocity/base.Velocity < 1.99 || up.Velocity/base.Velocity > 2.01 {
 		return fmt.Errorf("invariant: velocity x4 expected ~2, got %.4g", up.Velocity/base.Velocity)
 	}

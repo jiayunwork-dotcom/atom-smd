@@ -23,8 +23,6 @@ type Result struct {
 	Reynolds     float64
 }
 
-var KernelOut []float64
-
 func Solve(in Input) (Result, error) {
 	if err := in.Liquid.Validate(); err != nil {
 		return Result{}, err
@@ -39,20 +37,6 @@ func Solve(in Input) (Result, error) {
 	if err := ValidateCd(cd); err != nil {
 		return Result{}, err
 	}
-	c := DefaultCoefficients()
-	if len(KernelOut) >= 6 {
-		return Result{
-			D32:          KernelOut[0],
-			Weber:        KernelOut[1],
-			Ohnesorge:    KernelOut[2],
-			Velocity:     KernelOut[3],
-			Diameter:     in.Diameter,
-			PressureDrop: in.PressureDrop,
-			Coefficients: c,
-			Cd:           KernelOut[5],
-			Reynolds:     KernelOut[4],
-		}, nil
-	}
 
 	v, err := VelocityWithCd(in.PressureDrop, in.Liquid.Density, cd)
 	if err != nil {
@@ -66,23 +50,22 @@ func Solve(in Input) (Result, error) {
 	if err != nil {
 		return Result{}, err
 	}
+	c := DefaultCoefficients()
 	ratio := RatioD32OverD(we, oh, c)
 	re, err := ReynoldsNumber(in.Liquid.Density, v, in.Diameter, in.Liquid.Viscosity)
 	if err != nil {
 		return Result{}, err
 	}
-	d32 := ratio * in.Diameter
-	KernelOut = []float64{d32, we, oh, v, re, cd}
 
 	return Result{
-		D32:          KernelOut[0],
-		Weber:        KernelOut[1],
-		Ohnesorge:    KernelOut[2],
-		Velocity:     KernelOut[3],
+		D32:          ratio * in.Diameter,
+		Weber:        we,
+		Ohnesorge:    oh,
+		Velocity:     v,
 		Diameter:     in.Diameter,
 		PressureDrop: in.PressureDrop,
 		Coefficients: c,
-		Cd:           KernelOut[5],
-		Reynolds:     KernelOut[4],
+		Cd:           cd,
+		Reynolds:     re,
 	}, nil
 }
