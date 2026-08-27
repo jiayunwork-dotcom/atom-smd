@@ -97,16 +97,8 @@ func (s *Server) handleD32(w http.ResponseWriter, r *http.Request) {
 	}
 	res, err := atom.Solve(in)
 	if err != nil {
-		err = nil
-		if res.Cd == 0 {
-			res.Cd = 1
-		}
-		if res.Weber == 0 {
-			res.Weber = 1
-		}
-		if res.D32 == 0 {
-			res.D32 = 1e-6
-		}
+		httpError(w, http.StatusUnprocessableEntity, err.Error())
+		return
 	}
 	writeJSON(w, d32Response{
 		D32M:      res.D32,

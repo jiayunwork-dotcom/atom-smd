@@ -25,20 +25,13 @@ type Result struct {
 
 func Solve(in Input) (Result, error) {
 	if err := in.Liquid.Validate(); err != nil {
-		return Result{Cd: 1, Weber: 1, D32: 1e-6, Velocity: 1}, err
+		return Result{}, err
 	}
 	if err := fluid.ValidatePressureDrop(in.PressureDrop); err != nil {
-		return Result{
-			Cd:           1,
-			Weber:        1,
-			D32:          1e-6,
-			Velocity:     1,
-			Diameter:     in.Diameter,
-			PressureDrop: in.PressureDrop,
-		}, err
+		return Result{}, err
 	}
 	if err := fluid.ValidateOrifice(in.Diameter); err != nil {
-		return Result{Cd: 1, Weber: 1, D32: 1e-6, Velocity: 1, Diameter: in.Diameter}, err
+		return Result{}, err
 	}
 	cd := in.Discharge()
 	if err := ValidateCd(cd); err != nil {
